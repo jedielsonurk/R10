@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROMÃO · Empresa Simples de Crédito</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #000;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            line-height: 1.5;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0c0c0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a0a0a0;
+            border-radius: 8px;
+        }
+        .primary-color {
+            color: #a0a0a0;
+        }
+        .text-green {
+            color: #1b5e20;
+        }
+        .text-red {
+            color: #b71c1c;
+        }
+        .text-yellow {
+            color: #f9a825;
+        }
+        .card {
+            background: #0c0c0c;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #a0a0a0;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #2a2a2a;
+            padding-bottom: 8px;
+        }
+        .btn {
+            background: transparent;
+            border: 1px solid #a0a0a0;
+            color: #a0a0a0;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn:hover {
+            background: #a0a0a0;
+            color: #000;
+        }
+        .btn-primary {
+            background: #a0a0a0;
+            color: #000;
+            border-color: #a0a0a0;
+        }
+        .btn-primary:hover {
+            background: #b8b8b8;
+        }
+        .btn-danger {
+            border-color: #b71c1c;
+            color: #b71c1c;
+        }
+        .btn-danger:hover {
+            background: #b71c1c;
+            color: #fff;
+        }
+        .btn-success {
+            border-color: #1b5e20;
+            color: #1b5e20;
+        }
+        .btn-success:hover {
+            background: #1b5e20;
+            color: #fff;
+        }
+        .btn-sync {
+            border-color: #2a7a9b;
+            color: #2a7a9b;
+            transition: all 0.3s;
+        }
+        .btn-sync:hover:not(:disabled) {
+            background: #2a7a9b;
+            color: #fff;
+        }
+        .btn-sync:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .btn-sync.syncing {
+            border-color: #f9a825;
+            color: #f9a825;
+        }
+        .btn-sync.synced {
+            border-color: #1b5e20;
+            color: #1b5e20;
+            background: #1b5e20;
+            color: #fff;
+        }
+        .btn-sync.error {
+            border-color: #b71c1c;
+            color: #b71c1c;
+            background: #b71c1c;
+            color: #fff;
+        }
+        .btn-small {
+            padding: 4px 12px;
+            font-size: 12px;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 16px;
+            align-items: flex-end;
+        }
+        .form-group {
+            flex: 1 0 180px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .form-group label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #aaa;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #e0e0e0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border 0.2s;
+            width: 100%;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #a0a0a0;
+        }
+        .form-group input[type="date"] {
+            color-scheme: dark;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+        .dash-item {
+            background: #111;
+            border-radius: 10px;
+            padding: 16px;
+            border-left: 4px solid #a0a0a0;
+        }
+        .dash-item .label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #999;
+        }
+        .dash-item .value {
+            font-size: 26px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+        .dash-item .value.primary {
+            color: #a0a0a0;
+        }
+        .dash-item .value.green {
+            color: #1b5e20;
+        }
+        .dash-item .value.red {
+            color: #b71c1c;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: #0c0c0c;
+            border-bottom: 2px solid #a0a0a0;
+            border-radius: 12px 12px 0 0;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .logo .symbol {
+            font-size: 32px;
+            font-weight: 900;
+            color: #a0a0a0;
+            letter-spacing: 2px;
+        }
+        .logo .name {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #e0e0e0;
+        }
+        .logo small {
+            display: block;
+            font-size: 14px;
+            font-weight: 400;
+            color: #a0a0a0;
+            letter-spacing: 1px;
+            margin-left: 4px;
+        }
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .header-caixa {
+            background: #1a1a1a;
+            padding: 8px 20px;
+            border-radius: 40px;
+            border: 1px solid #a0a0a0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .header-caixa span {
+            color: #a0a0a0;
+            margin-right: 8px;
+        }
+        .cliente-item {
+            background: #111;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-left: 3px solid #a0a0a0;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cliente-item:hover {
+            background: #1a1a1a;
+        }
+        .cliente-item .badge {
+            font-size: 12px;
+            background: #1a1a1a;
+            padding: 2px 12px;
+            border-radius: 20px;
+            color: #a0a0a0;
+        }
+        .emprestimo-card {
+            background: #111;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid #2a2a2a;
+        }
+        .emprestimo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .emprestimo-header .info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .emprestimo-header .info span {
+            font-size: 14px;
+            color: #aaa;
+        }
+        .emprestimo-header .info strong {
+            color: #e0e0e0;
+        }
+        .dívida-box {
+            background: #1a1a1a;
+            border: 1px solid #b71c1c;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+        }
+        .dívida-box .total {
+            font-size: 24px;
+            font-weight: 700;
+            color: #b71c1c;
+        }
+        .dívida-box .detalhes {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 4px;
+        }
+        .dívida-box .detalhes span {
+            color: #e0e0e0;
+        }
+        .parcelas-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        .parcelas-table th {
+            text-align: left;
+            padding: 8px 8px 8px 0;
+            color: #999;
+            font-weight: 500;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .parcelas-table td {
+            padding: 10px 8px 10px 0;
+            border-bottom: 1px solid #1a1a1a;
+            vertical-align: middle;
+        }
+        .status-bolinha {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .status-bolinha.pendente {
+            background: #f9a825;
+        }
+        .status-bolinha.atrasado {
+            background: #b71c1c;
+        }
+        .status-bolinha.pago {
+            background: #1b5e20;
+        }
+        .status-bolinha.parcial {
+            background: #f9a825;
+            border-color: #a0a0a0;
+        }
+        .status-bolinha:hover {
+            transform: scale(1.15);
+            border-color: #a0a0a0;
+        }
+        .juros-acoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+        .juros-acoes input {
+            width: 70px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #e0e0e0;
+            padding: 4px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background: #0c0c0c;
+            border: 1px solid #a0a0a0;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 550px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal h3 {
+            color: #a0a0a0;
+            margin-bottom: 16px;
+        }
+        .modal .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+        .modal .extrato-abatimentos {
+            background: #111;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .modal .extrato-abatimentos .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px solid #222;
+            font-size: 13px;
+        }
+        .modal .extrato-abatimentos .item .valor {
+            color: #1b5e20;
+            font-weight: 600;
+        }
+        .modal .extrato-abatimentos .item .data {
+            color: #888;
+        }
+        .tab-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .tab-bar .tab {
+            background: #1a1a1a;
+            padding: 6px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .tab-bar .tab.active {
+            border-color: #a0a0a0;
+            color: #a0a0a0;
+            background: #0c0c0c;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .search-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .search-filter input,
+        .search-filter select {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #e0e0e0;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            flex: 1 1 200px;
+        }
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .login-box {
+            background: #0c0c0c;
+            border: 2px solid #a0a0a0;
+            border-radius: 20px;
+            padding: 40px 36px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+        .login-box .logo-symbol {
+            font-size: 32px;
+            font-weight: 900;
+            color: #a0a0a0;
+            letter-spacing: 4px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+        .login-box h1 {
+            color: #e0e0e0;
+            font-size: 28px;
+            margin-bottom: 4px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .login-box h1 small {
+            display: block;
+            font-size: 14px;
+            color: #a0a0a0;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+        .login-box .form-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+        .login-box .btn {
+            width: 100%;
+            justify-content: center;
+        }
+        .login-error {
+            color: #b71c1c;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .badge-success {
+            background: #1b5e20;
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+        .badge-warning {
+            background: #f9a825;
+            color: #000;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+        .badge-danger {
+            background: #b71c1c;
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+        .text-bold {
+            font-weight: 700;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        @media (max-width: 768px) {
+            .header { flex-direction: column; align-items: flex-start; }
+            .dashboard-grid { grid-template-columns: 1fr 1fr; }
+            .form-row { flex-direction: column; }
+            .form-group { flex: 1 1 auto; width: 100%; }
+            .parcelas-table { font-size: 12px; }
+            .login-box { padding: 24px; }
+            .modal { padding: 20px; }
+        }
+        @media (max-width: 480px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-box">
+            <div class="logo-symbol">[%]</div>
+            <h1>ROMÃO <small>EMPRESA SIMPLES DE CRÉDITO</small></h1>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Usuário</label>
+                    <input type="text" id="loginUser" placeholder="Digite seu usuário" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="loginPass" placeholder="Digite sua senha" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Acessar Sistema</button>
+                <div id="loginError" class="login-error"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SISTEMA -->
+    <div id="appContainer" class="hidden">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">
+                <span class="symbol">[%]</span>
+                <span class="name">ROMÃO</span>
+                <small>EMPRESA SIMPLES DE CRÉDITO</small>
+            </div>
+            <div class="header-actions">
+                <div class="header-caixa">
+                    <span>💰</span> Caixa: <span id="headerCaixa">R$ 0,00</span>
+                </div>
+                <button class="btn btn-sync" id="syncBtn">☁️ Sincronizar</button>
+                <button class="btn btn-small" id="btnLogout">Sair</button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="card">
+            <div class="card-title">📊 Dashboard</div>
+            <div class="dashboard-grid">
+                <div class="dash-item"><div class="label">Caixa</div><div class="value primary" id="dashCaixa">R$ 0,00</div></div>
+                <div class="dash-item"><div class="label">Capital na Rua</div><div class="value" id="dashCapitalRua">R$ 0,00</div></div>
+                <div class="dash-item"><div class="label">Retorno Esperado</div><div class="value primary" id="dashRetorno">R$ 0,00</div></div>
+                <div class="dash-item"><div class="label">Lucro Projetado</div><div class="value green" id="dashLucro">R$ 0,00</div></div>
+                <div class="dash-item"><div class="label">📅 Vencendo (3 dias)</div><div class="value" id="dashVencendo">0</div></div>
+                <div class="dash-item"><div class="label">⏰ Atrasadas</div><div class="value red" id="dashAtrasadas">0</div></div>
+            </div>
+        </section>
+
+        <!-- CAIXA -->
+        <section class="card">
+            <div class="card-title">💵 Movimentação de Caixa</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Valor (R$)</label>
+                    <input type="number" id="caixaValor" step="0.01" min="0" value="1000">
+                </div>
+                <div class="form-group" style="flex:0 0 auto;">
+                    <button class="btn btn-success" id="btnInjetar">➕ Injetar</button>
+                    <button class="btn btn-danger" id="btnRetirar">➖ Retirar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CADASTRO -->
+        <section class="card">
+            <div class="card-title">📝 Novo Empréstimo</div>
+            <form id="formEmprestimo" class="form-row">
+                <div class="form-group">
+                    <label>Nome do Cliente</label>
+                    <input type="text" id="nomeCliente" placeholder="João Silva" required>
+                </div>
+                <div class="form-group">
+                    <label>CPF/CNPJ</label>
+                    <input type="text" id="cpfCliente" placeholder="000.000.000-00">
+                </div>
+                <div class="form-group">
+                    <label>Telefone</label>
+                    <input type="text" id="telefoneCliente" placeholder="(11) 99999-9999">
+                </div>
+                <div class="form-group">
+                    <label>Valor Total da Dívida (R$)</label>
+                    <input type="number" id="valorTotalDivida" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Parcelas</label>
+                    <input type="number" id="qtdParcelas" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Data Início</label>
+                    <input type="date" id="dataInicio" required>
+                </div>
+                <div class="form-group">
+                    <label>Intervalo (dias)</label>
+                    <input type="number" id="intervaloDias" min="1" value="30" required>
+                </div>
+                <div class="form-group">
+                    <label>Juros Diário (%)</label>
+                    <input type="number" id="jurosDiario" step="0.01" min="0" value="0.5">
+                </div>
+                <div class="form-group" style="flex:0 0 100%;">
+                    <label>Observações</label>
+                    <textarea id="obsCliente" rows="2" placeholder="Observações do contrato"></textarea>
+                </div>
+                <div class="form-group" style="flex:0 0 auto; justify-content:flex-end;">
+                    <button type="submit" class="btn btn-primary">➕ Criar Dívida</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- LISTA -->
+        <section class="card">
+            <div class="card-title">📋 Dívidas Ativas</div>
+            <div class="search-filter">
+                <input type="text" id="buscaCliente" placeholder="🔍 Buscar cliente por nome...">
+                <select id="filtroStatus">
+                    <option value="todos">Todos</option>
+                    <option value="ativo">Ativos</option>
+                    <option value="quitado">Quitados</option>
+                    <option value="inadimplente">Inadimplentes</option>
+                </select>
+                <button class="btn btn-primary btn-small" id="btnExportar">📥 Exportar JSON</button>
+                <button class="btn btn-small" id="btnImportar">📤 Importar JSON</button>
+                <input type="file" id="fileImport" accept=".json" style="display:none;">
+            </div>
+            <div id="listaClientes">
+                <p style="color:#666;">Nenhuma dívida cadastrada.</p>
+            </div>
+        </section>
+
+        <!-- RELATÓRIOS -->
+        <section class="card">
+            <div class="card-title">📈 Relatórios e Histórico</div>
+            <div class="tab-bar">
+                <span class="tab active" data-tab="tabExtrato">Extrato de Caixa</span>
+                <span class="tab" data-tab="tabHistorico">Histórico de Pagamentos</span>
+                <span class="tab" data-tab="tabInadimplencia">Inadimplência</span>
+            </div>
+            <div id="tabExtrato" class="tab-content active">
+                <div id="extratoContent"><p style="color:#666;">Nenhuma movimentação registrada.</p></div>
+            </div>
+            <div id="tabHistorico" class="tab-content">
+                <div id="historicoContent"><p style="color:#666;">Nenhum pagamento registrado.</p></div>
+            </div>
+            <div id="tabInadimplencia" class="tab-content">
+                <div id="inadimplenciaContent"><p style="color:#666;">Nenhuma inadimplência.</p></div>
+            </div>
+        </section>
+
+        <!-- BALANCETE -->
+        <section class="card">
+            <div class="card-title">📊 Balancete de Juros</div>
+            <div id="balanceteContent">
+                <p style="color:#666;">Selecione uma dívida para visualizar.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- MODAL ABATIMENTO -->
+    <div class="modal-overlay" id="modalAbatimento">
+        <div class="modal">
+            <h3>💰 Abater Dívida</h3>
+            <div id="modalAbatimentoInfo" style="margin-bottom:12px; font-size:14px; color:#aaa;"></div>
+            <div class="form-group">
+                <label>Valor do Pagamento (R$)</label>
+                <input type="number" id="abatimentoValor" step="0.01" min="0.01" placeholder="Ex: 150,00">
+            </div>
+            <div class="form-group">
+                <label>Data do Pagamento</label>
+                <input type="date" id="abatimentoData">
+            </div>
+            <div class="form-group">
+                <label>Observação (opcional)</label>
+                <input type="text" id="abatimentoObs" placeholder="Ex: Pagamento parcial">
+            </div>
+            <div id="extratoAbatimentos" class="extrato-abatimentos">
+                <p style="color:#666; font-size:13px;">Histórico de pagamentos:</p>
+                <div id="extratoAbatimentosLista"></div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-success" id="btnConfirmarAbatimento">✅ Confirmar Pagamento</button>
+                <button class="btn" id="modalAbatimentoFechar">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL JUROS -->
+    <div class="modal-overlay" id="modalJuros">
+        <div class="modal">
+            <h3>✏️ Editar Juros / Ajustar Dívida</h3>
+            <div id="modalInfo" style="margin-bottom:12px; font-size:14px; color:#aaa;"></div>
+            <div class="form-group"><label>Novo Valor Total (R$)</label><input type="number" id="modalNovoValor" step="0.01" min="0"></div>
+            <div class="btn-group">
+                <button class="btn btn-danger" id="modalZerar">Zerar Juros</button>
+                <button class="btn btn-primary" id="modalAplicar">Aplicar</button>
+                <button class="btn" id="modalFechar">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================================================================
+        //  CHAVES FIXAS (EDITAR AQUI)
+        // ================================================================
+        const GITHUB_TOKEN = "COLE_SEU_TOKEN_AQUI";
+        const GITHUB_REPO = "SEU_USUARIO/SEU_REPOSITORIO";
+
+        // ================================================================
+        //  AUTENTICAÇÃO
+        // ================================================================
+        const USUARIO = 'Romão';
+        const SENHA = 'Rcompany2026@';
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('loginUser').value.trim();
+            const pass = document.getElementById('loginPass').value;
+            if (user === USUARIO && pass === SENHA) {
+                sessionStorage.setItem('romaoAuth', 'true');
+                document.getElementById('loginOverlay').style.display = 'none';
+                document.getElementById('appContainer').classList.remove('hidden');
+                inicializarSistema();
+            } else {
+                document.getElementById('loginError').textContent = 'Usuário ou senha inválidos.';
+            }
+        });
+
+        document.getElementById('btnLogout').addEventListener('click', function() {
+            sessionStorage.removeItem('romaoAuth');
+            location.reload();
+        });
+
+        if (sessionStorage.getItem('romaoAuth') === 'true') {
+            document.getElementById('loginOverlay').style.display = 'none';
+            document.getElementById('appContainer').classList.remove('hidden');
+            inicializarSistema();
+        }
+
+        // ================================================================
+        //  ESTADO GLOBAL
+        // ================================================================
+        let data = {
+            caixa: 0,
+            clientes: [],
+            transacoes: []
+        };
+
+        // ================================================================
+        //  PERSISTÊNCIA LOCAL
+        // ================================================================
+        function carregarDadosLocais() {
+            const local = localStorage.getItem('romaoCredData');
+            if (local) {
+                try {
+                    data = JSON.parse(local);
+                    return true;
+                } catch (e) { /* ignora */ }
+            }
+            data = {
+                caixa: 5000,
+                clientes: [],
+                transacoes: [{ tipo: 'injetar', valor: 5000, data: new Date().toISOString(), descricao: 'Capital inicial' }]
+            };
+            salvarDadosLocais();
+            return false;
+        }
+
+        function salvarDadosLocais() {
+            localStorage.setItem('romaoCredData', JSON.stringify(data));
+        }
+
+        // ================================================================
+        //  FUNÇÕES DE SINCRONIZAÇÃO
+        // ================================================================
+        async function salvarNaNuvem() {
+            const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/romao_dados.json`;
+            const content = btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2))));
+
+            let sha = null;
+            try {
+                const getResponse = await fetch(url, {
+                    headers: { 'Authorization': `token ${GITHUB_TOKEN}`, 'Accept': 'application/vnd.github.v3+json' }
+                });
+                if (getResponse.ok) {
+                    const fileData = await getResponse.json();
+                    sha = fileData.sha;
+                }
+            } catch (e) { /* arquivo não existe */ }
+
+            const payload = {
+                message: 'Atualização automática do Romão Cred',
+                content: content,
+                sha: sha || undefined
+            };
+
+            const putResponse = await fetch(url, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `token ${GITHUB_TOKEN}`,
+                    'Accept': 'application/vnd.github.v3+json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (!putResponse.ok) {
+                const err = await putResponse.json();
+                throw new Error(err.message || putResponse.statusText);
+            }
+        }
+
+        async function carregarDaNuvem() {
+            const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/romao_dados.json`;
+            const response = await fetch(url, {
+                headers: { 'Authorization': `token ${GITHUB_TOKEN}`, 'Accept': 'application/vnd.github.v3+json' }
+            });
+
+            if (!response.ok) {
+                if (response.status === 404) {
+                    throw new Error('Arquivo romao_dados.json não encontrado.');
+                }
+                throw new Error(`Erro ao buscar dados: ${response.statusText}`);
+            }
+
+            const fileData = await response.json();
+            const content = JSON.parse(decodeURIComponent(escape(atob(fileData.content))));
+            if (!content || typeof content !== 'object' || content.caixa === undefined || !content.clientes) {
+                throw new Error('Dados inválidos no arquivo.');
+            }
+
+            data = content;
+            salvarDadosLocais();
+            renderizarTudo();
+        }
+
+        async function sincronizarCompleto() {
+            const btn = document.getElementById('syncBtn');
+            if (!btn) return;
+
+            btn.disabled = true;
+            btn.textContent = '⏳ Sincronizando...';
+            btn.classList.remove('synced', 'error');
+            btn.classList.add('syncing');
+
+            try {
+                await salvarNaNuvem();
+                try {
+                    await carregarDaNuvem();
+                } catch (loadError) {
+                    console.warn('⚠️ Não foi possível carregar:', loadError.message);
+                }
+                renderizarTudo();
+                btn.textContent = '✅ Sistema Atualizado';
+                btn.classList.remove('syncing');
+                btn.classList.add('synced');
+                setTimeout(() => {
+                    btn.textContent = '☁️ Sincronizar';
+                    btn.classList.remove('synced');
+                    btn.disabled = false;
+                }, 3000);
+            } catch (error) {
+                console.error('❌ Sincronização falhou:', error);
+                btn.textContent = '⚠️ Falha na sincronização';
+                btn.classList.remove('syncing');
+                btn.classList.add('error');
+                setTimeout(() => {
+                    btn.textContent = '☁️ Sincronizar';
+                    btn.classList.remove('error');
+                    btn.disabled = false;
+                }, 5000);
+                alert('Erro na sincronização: ' + error.message);
+            }
+        }
+
+        // ================================================================
+        //  UTILITÁRIOS
+        // ================================================================
+        function formatarMoeda(valor) {
+            return 'R$ ' + valor.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        function gerarId(prefix) {
+            return prefix + '_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+        }
+
+        function hojeISO() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        function diasEntre(data1, data2) {
+            const d1 = new Date(data1);
+            const d2 = new Date(data2);
+            d1.setHours(0, 0, 0, 0);
+            d2.setHours(0, 0, 0, 0);
+            return Math.max(0, Math.floor((d2 - d1) / (1000 * 60 * 60 * 24)));
+        }
+
+        function calcularJuros(valor, taxaDiaria, dias) {
+            return valor * Math.pow(1 + taxaDiaria, dias);
+        }
+
+        // ================================================================
+        //  RENDERIZAÇÃO
+        // ================================================================
+        function renderizarTudo() {
+            renderizarHeader();
+            renderizarDashboard();
+            renderizarListaClientes();
+            renderizarBalancete();
+            renderizarExtrato();
+            renderizarHistorico();
+            renderizarInadimplencia();
+        }
+
+        function renderizarHeader() {
+            document.getElementById('headerCaixa').textContent = formatarMoeda(data.caixa);
+        }
+
+        function renderizarDashboard() {
+            let capitalRua = 0,
+                retornoEsperado = 0;
+            let vencendo = 0,
+                atrasadas = 0;
+            const hoje = new Date();
+            hoje.setHours(0, 0, 0, 0);
+
+            data.clientes.forEach(cliente => {
+                cliente.emprestimos.forEach(emp => {
+                    // Capital na rua = valor total da dívida - valor já pago
+                    const totalPago = emp.parcelas.reduce((s, p) => s + (p.pago || 0), 0);
+                    const saldoDevedor = emp.valorTotal - totalPago;
+                    if (saldoDevedor > 0) capitalRua += saldoDevedor;
+                    retornoEsperado += emp.valorTotal;
+
+                    // Calcular parcelas vencendo e atrasadas
+                    emp.parcelas.forEach(p => {
+                        if (p.status === 'pago') return;
+                        const venc = new Date(p.dataVencimento);
+                        venc.setHours(0, 0, 0, 0);
+                        const diff = (venc - hoje) / (1000 * 60 * 60 * 24);
+                        if (diff >= 0 && diff <= 3) vencendo++;
+                        if (diff < 0) atrasadas++;
+                    });
+                });
+            });
+
+            const lucro = retornoEsperado - capitalRua;
+            document.getElementById('dashCaixa').textContent = formatarMoeda(data.caixa);
+            document.getElementById('dashCapitalRua').textContent = formatarMoeda(capitalRua);
+            document.getElementById('dashRetorno').textContent = formatarMoeda(retornoEsperado);
+            document.getElementById('dashLucro').textContent = formatarMoeda(lucro);
+            document.getElementById('dashVencendo').textContent = vencendo;
+            document.getElementById('dashAtrasadas').textContent = atrasadas;
+        }
+
+        function renderizarListaClientes() {
+            const container = document.getElementById('listaClientes');
+            const termo = document.getElementById('buscaCliente').value.toLowerCase().trim();
+            const filtro = document.getElementById('filtroStatus').value;
+
+            let clientesFiltrados = data.clientes.filter(cliente => {
+                if (termo && !cliente.nome.toLowerCase().includes(termo)) return false;
+                if (filtro === 'todos') return true;
+                if (filtro === 'ativo') {
+                    return cliente.emprestimos.some(e => {
+                        const totalPago = e.parcelas.reduce((s, p) => s + (p.pago || 0), 0);
+                        return totalPago < e.valorTotal;
+                    });
+                }
+                if (filtro === 'quitado') {
+                    return cliente.emprestimos.every(e => {
+                        const totalPago = e.parcelas.reduce((s, p) => s + (p.pago || 0), 0);
+                        return totalPago >= e.valorTotal;
+                    });
+                }
+                if (filtro === 'inadimplente') {
+                    return cliente.emprestimos.some(e => e.parcelas.some(p => p.status === 'atrasado'));
+                }
+                return true;
+            });
+
+            if (!clientesFiltrados.length) {
+                container.innerHTML = '<p style="color:#666;">Nenhum cliente encontrado.</p>';
+                return;
+            }
+
+            let html = '';
+            clientesFiltrados.forEach(cliente => {
+                html += `<div class="cliente-item" onclick="toggleCliente('${cliente.id}')">
+                            <span class="nome">${cliente.nome} ${cliente.cpf ? '· '+cliente.cpf : ''}</span>
+                            <span class="badge">${cliente.emprestimos.length} dívida(s)</span>
+                        </div>`;
+                cliente.emprestimos.forEach(emp => {
+                    const collapsed = emp._collapsed !== undefined ? emp._collapsed : false;
+                    const totalPago = emp.parcelas.reduce((s, p) => s + (p.pago || 0), 0);
+                    const saldoDevedor = emp.valorTotal - totalPago;
+                    const estaQuitado = saldoDevedor <= 0.01;
+
+                    html += `<div id="emp-${emp.id}" style="padding-left:24px; ${collapsed ? 'display:none;' : ''}">`;
+                    html += `<div class="emprestimo-card">`;
+                    html += `<div class="emprestimo-header">
+                                <div class="info">
+                                    <span><strong>Total:</strong> ${formatarMoeda(emp.valorTotal)}</span>
+                                    <span><strong>Pago:</strong> ${formatarMoeda(totalPago)}</span>
+                                    <span><strong>Saldo:</strong> ${formatarMoeda(saldoDevedor)}</span>
+                                    <span><strong>Início:</strong> ${emp.dataInicio}</span>
+                                    <span><strong>Juros:</strong> ${emp.jurosDiario}%/dia</span>
+                                    ${estaQuitado ? '<span style="color:#1b5e20;">✅ QUITADO</span>' : '<span style="color:#b71c1c;">⏳ EM ABERTO</span>'}
+                                </div>
+                                <div>
+                                    <button class="btn btn-danger btn-small" onclick="excluirEmprestimo('${cliente.id}','${emp.id}')">🗑 Excluir</button>
+                                </div>
+                            </div>`;
+
+                    // Caixa de resumo da dívida
+                    html += `<div class="dívida-box">
+                                <div class="total">${formatarMoeda(saldoDevedor)}</div>
+                                <div class="detalhes">
+                                    <span>Juros acumulados: ${formatarMoeda(emp.jurosAcumulados || 0)}</span>
+                                    <span>Dias em atraso: ${emp.diasAtraso || 0}</span>
+                                    <span>Parcelas: ${emp.parcelas.length}</span>
+                                </div>
+                            </div>`;
+
+                    // Tabela de parcelas
+                    html += `<table class="parcelas-table"><thead><tr>
+                                <th>#</th>
+                                <th>Vencimento</th>
+                                <th>Valor</th>
+                                <th>Pago</th>
+                                <th>Saldo</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr></thead><tbody>`;
+
+                    // Ordenar parcelas por data de vencimento
+                    const parcelasOrdenadas = [...emp.parcelas].sort((a, b) => new Date(a.dataVencimento) - new Date(b.dataVencimento));
+
+                    parcelasOrdenadas.forEach(p => {
+                        const saldoParcela = p.valor - (p.pago || 0);
+                        const statusClass = p.status;
+                        html += `<tr>
+                                    <td>${p.numero}</td>
+                                    <td>${p.dataVencimento}</td>
+                                    <td>${formatarMoeda(p.valor)}</td>
+                                    <td>${formatarMoeda(p.pago || 0)}</td>
+                                    <td>${formatarMoeda(saldoParcela)}</td>
+                                    <td><span class="status-bolinha ${statusClass}" onclick="toggleStatus('${cliente.id}','${emp.id}','${p.id}')" title="${statusClass.charAt(0).toUpperCase()+statusClass.slice(1)}"></span></td>
+                                    <td>
+                                        <div class="juros-acoes">
+                                            <button class="btn btn-small btn-success" onclick="aplicarJurosParcela('${cliente.id}','${emp.id}','${p.id}',0.02)">+2%</button>
+                                            <button class="btn btn-small btn-success" onclick="aplicarJurosParcela('${cliente.id}','${emp.id}','${p.id}',0.05)">+5%</button>
+                                            <button class="btn btn-small btn-primary" onclick="abrirAbatimento('${cliente.id}','${emp.id}','${p.id}')">💰 Abater</button>
+                                            <button class="btn btn-small" onclick="abrirModalJuros('${cliente.id}','${emp.id}','${p.id}')">✏️</button>
+                                        </div>
+                                    </td>
+                                </tr>`;
+                    });
+
+                    html += `</tbody></table>`;
+                    html += `</div></div>`;
+                });
+            });
+            container.innerHTML = html;
+        }
+
+        // ================================================================
+        //  ABATIMENTO DE DÍVIDA
+        // ================================================================
+        let abatimentoClienteId, abatimentoEmpId, abatimentoParcelaId;
+
+        function abrirAbatimento(clienteId, empId, parcelaId) {
+            abatimentoClienteId = clienteId;
+            abatimentoEmpId = empId;
+            abatimentoParcelaId = parcelaId;
+
+            const cliente = data.clientes.find(c => c.id === clienteId);
+            if (!cliente) return;
+            const emp = cliente.emprestimos.find(e => e.id === empId);
+            if (!emp) return;
+            const parcela = emp.parcelas.find(p => p.id === parcelaId);
+            if (!parcela) return;
+
+            const saldoParcela = parcela.valor - (parcela.pago || 0);
+            document.getElementById('modalAbatimentoInfo').innerHTML =
+                `Cliente: <strong>${cliente.nome}</strong> | Parcela #${parcela.numero} | Saldo: ${formatarMoeda(saldoParcela)}`;
+            document.getElementById('abatimentoValor').value = '';
+            document.getElementById('abatimentoData').value = hojeISO();
+            document.getElementById('abatimentoObs').value = '';
+            document.getElementById('modalAbatimento').classList.add('active');
+
+            // Carregar histórico
+            const lista = document.getElementById('extratoAbatimentosLista');
+            if (parcela.historico && parcela.historico.length) {
+                let histHtml = '';
+                parcela.historico.forEach(h => {
+                    histHtml += `<div class="item">
+                                <span>${h.data} - ${h.obs || 'Pagamento'}</span>
+                                <span class="valor">${formatarMoeda(h.valor)}</span>
+                            </div>`;
+                });
+                lista.innerHTML = histHtml;
+            } else {
+                lista.innerHTML = '<p style="color:#666; font-size:13px;">Nenhum pagamento registrado.</p>';
+            }
+        }
+
+        document.getElementById('modalAbatimentoFechar').addEventListener('click', () => {
+            document.getElementById('modalAbatimento').classList.remove('active');
+        });
+
+        document.getElementById('btnConfirmarAbatimento').addEventListener('click', async function() {
+            const valor = parseFloat(document.getElementById('abatimentoValor').value);
+            const data = document.getElementById('abatimentoData').value;
+            const obs = document.getElementById('abatimentoObs').value.trim() || 'Pagamento parcial';
+
+            if (!valor || valor <= 0) {
+                alert('Digite um valor válido.');
+                return;
+            }
+            if (!data) {
+                alert('Selecione a data do pagamento.');
+                return;
+            }
+
+            const cliente = data.clientes.find(c => c.id === abatimentoClienteId);
+            if (!cliente) return;
+            const emp = cliente.emprestimos.find(e => e.id === abatimentoEmpId);
+            if (!emp) return;
+            const parcela = emp.parcelas.find(p => p.id === abatimentoParcelaId);
+            if (!parcela) return;
+
+            const saldoParcela = parcela.valor - (parcela.pago || 0);
+            if (valor > saldoParcela) {
+                alert('O valor do pagamento não pode ser maior que o saldo da parcela.');
+                return;
+            }
+
+            // Registrar pagamento
+            if (!parcela.historico) parcela.historico = [];
+            parcela.historico.push({
+                valor: valor,
+                data: data,
+                obs: obs
+            });
+
+            parcela.pago = (parcela.pago || 0) + valor;
+            const novoSaldo = parcela.valor - parcela.pago;
+
+            // Atualizar status da parcela
+            if (novoSaldo <= 0.01) {
+                parcela.status = 'pago';
+            } else {
+                const hoje = new Date();
+                hoje.setHours(0, 0, 0, 0);
+                const venc = new Date(parcela.dataVencimento);
+                venc.setHours(0, 0, 0, 0);
+                if (venc < hoje) {
+                    parcela.status = 'atrasado';
+                } else {
+                    parcela.status = 'parcial';
+                }
+            }
+
+            // Adicionar ao caixa
+            data.caixa += valor;
+            data.transacoes.push({
+                tipo: 'recebimento',
+                valor: valor,
+                data: new Date().toISOString(),
+                descricao: `Pagamento parcela #${parcela.numero} - ${cliente.nome} (${obs})`
+            });
+
+            // Atualizar dias em atraso e juros acumulados no empréstimo
+            emp.diasAtraso = 0;
+            emp.jurosAcumulados = 0;
+            emp.parcelas.forEach(p => {
+                const venc = new Date(p.dataVencimento);
+                venc.setHours(0, 0, 0, 0);
+                const hoje = new Date();
+                hoje.setHours(0, 0, 0, 0);
+                if (venc < hoje && (p.pago || 0) < p.valor) {
+                    const dias = diasEntre(p.dataVencimento, hojeISO());
+                    if (dias > emp.diasAtraso) emp.diasAtraso = dias;
+                    // Juros já são aplicados via botões, então não recalculamos automaticamente
+                }
+            });
+
+            await salvarDadosLocaisESincronizar();
+            document.getElementById('modalAbatimento').classList.remove('active');
+            renderizarTudo();
+        });
+
+        // ================================================================
+        //  FUNÇÕES DE AÇÃO
+        // ================================================================
+        function toggleCliente(clienteId) {
+            const cliente = data.clientes.find(c => c.id === clienteId);
+            if (!cliente) return;
+            cliente.emprestimos.forEach(emp => {
+                const el = document.getElementById(`emp-${emp.id}`);
+                if (el) {
+                    const isHidden = el.style.display === 'none';
+                    el.style.display = isHidden ? '' : 'none';
+                    emp._collapsed = !isHidden;
+                }
+            });
+        }
+
+        document.getElementById('formEmprestimo').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const nome = document.getElementById('nomeCliente').value.trim();
+            const cpf = document.getElementById('cpfCliente').value.trim();
+            const telefone = document.getElementById('telefoneCliente').value.trim();
+            const obs = document.getElementById('obsCliente').value.trim();
+            const valorTotal = parseFloat(document.getElementById('valorTotalDivida').value);
+            const qtdParcelas = parseInt(document.getElementById('qtdParcelas').value);
+            const dataInicio = document.getElementById('dataInicio').value;
+            const intervaloDias = parseInt(document.getElementById('intervaloDias').value);
+            const jurosDiario = parseFloat(document.getElementById('jurosDiario').value) / 100;
+
+            if (!nome || isNaN(valorTotal) || isNaN(qtdParcelas) || !dataInicio || isNaN(intervaloDias)) {
+                alert('Preencha todos os campos corretamente.');
+                return;
+            }
+            if (qtdParcelas <= 0 || valorTotal <= 0 || intervaloDias <= 0) {
+                alert('Valores devem ser positivos.');
+                return;
+            }
+
+            let cliente = data.clientes.find(c => c.nome.toLowerCase() === nome.toLowerCase());
+            if (!cliente) {
+                cliente = {
+                    id: gerarId('cli'),
+                    nome: nome,
+                    cpf: cpf,
+                    telefone: telefone,
+                    obs: obs,
+                    emprestimos: []
+                };
+                data.clientes.push(cliente);
+            } else {
+                cliente.cpf = cpf || cliente.cpf;
+                cliente.telefone = telefone || cliente.telefone;
+                cliente.obs = obs || cliente.obs;
+            }
+
+            const valorParcela = valorTotal / qtdParcelas;
+            const parcelas = [];
+            for (let i = 0; i < qtdParcelas; i++) {
+                const dataVenc = new Date(dataInicio);
+                dataVenc.setDate(dataVenc.getDate() + (i + 1) * intervaloDias);
+                parcelas.push({
+                    id: gerarId('par'),
+                    numero: i + 1,
+                    dataVencimento: dataVenc.toISOString().split('T')[0],
+                    valor: valorParcela,
+                    pago: 0,
+                    status: 'pendente',
+                    jurosExtras: 0,
+                    historico: []
+                });
+            }
+
+            const emprestimo = {
+                id: gerarId('emp'),
+                valorTotal: valorTotal,
+                qtdParcelas: qtdParcelas,
+                dataInicio: dataInicio,
+                intervaloDias: intervaloDias,
+                jurosDiario: jurosDiario,
+                jurosAcumulados: 0,
+                diasAtraso: 0,
+                parcelas: parcelas,
+                _collapsed: false
+            };
+
+            cliente.emprestimos.push(emprestimo);
+            await salvarDadosLocaisESincronizar();
+            renderizarTudo();
+            this.reset();
+            document.getElementById('nomeCliente').value = nome;
+        });
+
+        async function excluirEmprestimo(clienteId, empId) {
+            if (!confirm('Excluir esta dívida e todas as parcelas?')) return;
+            const cliente = data.clientes.find(c => c.id === clienteId);
+            if (!cliente) return;
+            const idx = cliente.emprestimos.findIndex(e => e.id === empId);
+            if (idx === -1) return;
+            const emp = cliente.emprestimos[idx];
+            emp.parcelas.forEach(p => {
+                if (p.pago > 0) {
+                    data.caixa -= p.pago;
+                    data.transacoes.push({
+                        tipo: 'estorno',
+                        valor: -p.pago,
+                        data: new Date().toISOString(),
+                        descricao: `Estorno pagamento - ${cliente.nome}`
+                    });
+                }
+            });
+            cliente.emprestimos.splice(idx, 1);
+            if (!cliente.emprestimos.length) {
+                const idxCli = data.clientes.findIndex(c => c.id === clienteId);
+                if (idxCli !== -1) data.clientes.splice(idxCli, 1);
+            }
+            await salvarDadosLocaisESincronizar();
+            renderizarTudo();
+        }
+
+        async function toggleStatus(clienteId, empId, parcelaId) {
+            const cliente = data.clientes.find(c => c.id === clienteId);
+            if (!cliente) return;
+            const emp = cliente.emprestimos.find(e => e.id === empId);
+            if (!emp) return;
+            const parcela = emp.parcelas.find(p => p.id === parcelaId);
+            if (!parcela) return;
+
+            // Ciclo: pendente -> atrasado -> pago -> pendente
+            if (parcela.status === 'pendente' || parcela.status === 'parcial') {
+                parcela.status = 'atrasado';
+            } else if (parcela.status === 'atrasado') {
+                parcela.status = 'pago';
+                const restante = parcela.valor - (parcela.pago || 0);
+                if (restante > 0.01) {
+                    parcela.pago = parcela.valor;
+                    data.caixa += restante;
+                    data.transacoes.push({
+                        tipo: 'recebimento',
+                        valor: restante,
+                        data: new Date().toISOString(),
+                        descricao: `Quitação parcela #${parcela.numero} - ${cliente.nome}`
+                    });
+                    if (!parcela.historico) parcela.historico = [];
+                    parcela.historico.push({
+                        valor: restante,
+                        data: hojeISO(),
+                        obs: 'Quitação total'
+                    });
+                }
+            } else if (parcela.status === 'pago') {
+                parcela.status = 'pendente';
+                // Reverter pagamento
+                const pago = parcela.pago || 0;
+                if (pago > 0) {
+                    data.caixa -= pago;
+                    data.transacoes.push({
+                        tipo: 'estorno',
+                        valor: -pago,
+                        data: new Date().toISOString(),
+                        descricao: `Estorno parcela #${parcela.numero} - ${cliente.nome}`
+                    });
+                    parcela.pago = 0;
+                    parcela.historico = [];
+                }
+            }
+            await salvarDadosLocaisESincronizar();
+            renderizarTudo();
+        }
+
+        async function aplicarJurosParcela(clienteId, empId, parcelaId, taxa) {
+            const cliente = data.clientes.find(c => c.id === clienteId);
+            if (!cliente) return;
+            const emp = cliente.emprestimos.find(e => e.id === empId);
+            if (!emp) return;
+            const parcela = emp.parcelas.find(p => p.id === parcelaId);
+            if (!parcela) return;
+            if (parcela.status === 'pago') {
+                alert('Parcela já quitada.');
+                return;
+            }
+
+            const saldoParcela = parcela.valor - (parcela.pago || 0);
+            if (saldoParcela <= 0.01) {
+                alert('Parcela já está totalmente paga.');
+                return;
+            }
+
+            const dias = diasEntre(parcela.dataVencimento, hojeISO());
+            if (dias === 0) {
+                alert('A parcela não está atrasada.');
+                return;
+            }
+
+            const novoValor = saldoParcela * Math.pow(1 + taxa, dias);
+            const acrescimo = novoValor - saldoParcela;
+            parcela.valor += acrescimo;
+            parcela.jurosExtras = (parcela.jurosExtras || 0) + acrescimo;
+            emp.jurosAcumulados = (emp.jurosAcumulados || 0) + acrescimo;
+
+            await salvarDadosLocaisESincronizar();
+            renderizarTudo();
+        }
+
+        // ================================================================
+        //  MODAL JUROS (editar valor)
+        // ================================================================
+        let modalClienteId, modalEmpId, modalParcelaId;
+
+        function abrirModalJuros(clienteId, empId, parcelaId) {
+            modalClienteId = clienteId;
+            modalEmpId = empId;
+            modalParcelaId = parcelaId;
+            const cliente = data.clientes.find(c => c.id === clienteId);
+            if (!cliente) return;
+            const emp = cliente.emprestimos.find(e => e.id === empId);
+            if (!emp) return;
+            const parcela = emp.parcelas.find(p => p.id === parcelaId);
+            if (!parcela) return;
+
+            document.getElementById('modalInfo').innerHTML =
+                `Parcela #${parcela.numero} · Total: ${formatarMoeda(parcela.valor)} · Pago: ${formatarMoeda(parcela.pago || 0)} · Saldo: ${formatarMoeda(parcela.valor - (parcela.pago || 0))}`;
+            document.getElementById('modalNovoValor').value = parcela.valor.toFixed(2);
+            document.getElementById('modalJuros').classList.add('active');
+        }
+
+        document.getElementById('modalFechar').addEventListener('click', () => {
+            document.getElementById('modalJuros').classList.remove('active');
+        });
+
+        document.getElementById('modalZerar').addEventListener('click', async function() {
+            if (!modalClienteId) return;
+            const cliente = data.clientes.find(c => c.id === modalClienteId);
+            if (!cliente) return;
+            const emp = cliente.emprestimos.find(e => e.id === modalEmpId);
+            if (!emp) return;
+            const parcela = emp.parcelas.find(p => p.id === modalParcelaId);
+            if (!parcela) return;
+            if (parcela.status === 'pago') {
+                alert('Parcela já quitada.');
+                return;
+            }
+            const saldo = parcela.valor - (parcela.pago || 0);
+            if (parcela.jurosExtras) {
+                parcela.valor -= parcela.jurosExtras;
+                parcela.jurosExtras = 0;
+                emp.jurosAcumulados = Math.max(0, (emp.jurosAcumulados || 0) - (parcela.jurosExtras || 0));
+                await salvarDadosLocaisESincronizar();
+                renderizarTudo();
+                document.getElementById('modalJuros').classList.remove('active');
+            } else {
+                alert('Não há juros extras para zerar.');
+            }
+        });
+
+        document.getElementById('modalAplicar').addEventListener('click', async function() {
+            if (!modalClienteId) return;
+            const novoValor = parseFloat(document.getElementById('modalNovoValor').value);
+            if (isNaN(novoValor) || novoValor < 0) {
+                alert('Digite um valor válido.');
+                return;
+            }
+            const cliente = data.clientes.find(c => c.id === modalClienteId);
+            if (!cliente) return;
+            const emp = cliente.emprestimos.find(e => e.id === modalEmpId);
+            if (!emp) return;
+            const parcela = emp.parcelas.find(p => p.id === modalParcelaId);
+            if (!parcela) return;
+            if (parcela.status === 'pago') {
+                alert('Parcela já quitada.');
+                return;
+            }
+            const pago = parcela.pago || 0;
+            if (novoValor < pago) {
+                alert('O novo valor não pode ser menor que o valor já pago.');
+                return;
+            }
+            parcela.valor = novoValor;
+            await salvarDadosLocaisESincronizar();
+            renderizarTudo();
+            document.getElementById('modalJuros').classList.remove('active');
+        });
+
+        // ================================================================
+        //  RELATÓRIOS
+        // ================================================================
+        function renderizarExtrato() {
+            const container = document.getElementById('extratoContent');
+            if (!data.transacoes.length) {
+                container.innerHTML = '<p style="color:#666;">Nenhuma movimentação registrada.</p>';
+                return;
+            }
+            let html = '<table style="width:100%; border-collapse:collapse; font-size:14px;">';
+            html += '<tr style="border-bottom:1px solid #333;"><th style="text-align:left;padding:6px 0;">Data</th><th style="text-align:left;padding:6px 0;">Tipo</th><th style="text-align:right;padding:6px 0;">Valor</th><th style="text-align:left;padding:6px 0;">Descrição</th></tr>';
+            data.transacoes.slice().reverse().forEach(t => {
+                const tipo = t.tipo === 'injetar' ? '➕ Injeção' :
+                    t.tipo === 'retirar' ? '➖ Retirada' :
+                    t.tipo === 'recebimento' ? '💰 Recebimento' :
+                    t.tipo === 'estorno' ? '↩️ Estorno' : t.tipo;
+                html += `<tr><td style="padding:6px 0;">${new Date(t.data).toLocaleString()}</td>
+                            <td style="padding:6px 0;">${tipo}</td>
+                            <td style="text-align:right;padding:6px 0;">${formatarMoeda(t.valor)}</td>
+                            <td style="padding:6px 0;">${t.descricao || ''}</td></tr>`;
+            });
+            html += '</table>';
+            container.innerHTML = html;
+        }
+
+        function renderizarHistorico() {
+            const container = document.getElementById('historicoContent');
+            const pagamentos = [];
+            data.clientes.forEach(cliente => {
+                cliente.emprestimos.forEach(emp => {
+                    emp.parcelas.forEach(p => {
+                        if (p.historico && p.historico.length) {
+                            p.historico.forEach(h => {
+                                pagamentos.push({
+                                    cliente: cliente.nome,
+                                    parcela: p.numero,
+                                    valor: h.valor,
+                                    data: h.data,
+                                    obs: h.obs
+                                });
+                            });
+                        }
+                    });
+                });
+            });
+            if (!pagamentos.length) {
+                container.innerHTML = '<p style="color:#666;">Nenhum pagamento registrado.</p>';
+                return;
+            }
+            let html = '<table style="width:100%; border-collapse:collapse; font-size:14px;">';
+            html += '<tr style="border-bottom:1px solid #333;"><th>Cliente</th><th>Parcela</th><th>Valor</th><th>Data</th><th>Observação</th></tr>';
+            pagamentos.slice().reverse().forEach(p => {
+                html += `<tr><td>${p.cliente}</td>
+                            <td>#${p.parcela}</td>
+                            <td>${formatarMoeda(p.valor)}</td>
+                            <td>${p.data}</td>
+                            <td>${p.obs || ''}</td></tr>`;
+            });
+            html += '</table>';
+            container.innerHTML = html;
+        }
+
+        function renderizarInadimplencia() {
+            const container = document.getElementById('inadimplenciaContent');
+            const inadimplentes = [];
+            data.clientes.forEach(cliente => {
+                cliente.emprestimos.forEach(emp => {
+                    emp.parcelas.forEach(p => {
+                        if (p.status === 'atrasado') {
+                            const saldo = p.valor - (p.pago || 0);
+                            inadimplentes.push({
+                                cliente: cliente.nome,
+                                parcela: p.numero,
+                                vencimento: p.dataVencimento,
+                                saldo: saldo,
+                                dias: diasEntre(p.dataVencimento, hojeISO())
+                            });
+                        }
+                    });
+                });
+            });
+            if (!inadimplentes.length) {
+                container.innerHTML = '<p style="color:#666;">Nenhuma inadimplência.</p>';
+                return;
+            }
+            let html = '<table style="width:100%; border-collapse:collapse; font-size:14px;">';
+            html += '<tr style="border-bottom:1px solid #333;"><th>Cliente</th><th>Parcela</th><th>Vencimento</th><th>Saldo</th><th>Dias</th></tr>';
+            inadimplentes.forEach(item => {
+                html += `<tr><td>${item.cliente}</td>
+                            <td>#${item.parcela}</td>
+                            <td>${item.vencimento}</td>
+                            <td style="color:#b71c1c;">${formatarMoeda(item.saldo)}</td>
+                            <td style="color:#b71c1c;">${item.dias}</td></tr>`;
+            });
+            html += '</table>';
+            container.innerHTML = html;
+        }
+
+        function renderizarBalancete() {
+            const container = document.getElementById('balanceteContent');
+            if (!data.clientes.length) {
+                container.innerHTML = '<p style="color:#666;">Nenhuma dívida cadastrada.</p>';
+                return;
+            }
+            let html = '';
+            data.clientes.forEach(cliente => {
+                cliente.emprestimos.forEach(emp => {
+                    const totalPago = emp.parcelas.reduce((s, p) => s + (p.pago || 0), 0);
+                    const saldoDevedor = emp.valorTotal - totalPago;
+                    const jurosTotal = emp.jurosAcumulados || 0;
+                    html += `<div style="background:#111; border-radius:8px; padding:12px 16px; margin-bottom:8px; border-left:3px solid #a0a0a0;">
+                                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                                    <strong>${cliente.nome}</strong>
+                                    <span>Total: ${formatarMoeda(emp.valorTotal)}</span>
+                                    <span>Pago: ${formatarMoeda(totalPago)}</span>
+                                    <span style="color:#b71c1c;">Saldo: ${formatarMoeda(saldoDevedor)}</span>
+                                    <span style="color:#f9a825;">Juros: ${formatarMoeda(jurosTotal)}</span>
+                                </div>
+                            </div>`;
+                });
+            });
+            container.innerHTML = html;
+        }
+
+        // ================================================================
+        //  CAIXA
+        // ================================================================
+        document.getElementById('btnInjetar').addEventListener('click', async function() {
+            const valor = parseFloat(document.getElementById('caixaValor').value);
+            if (isNaN(valor) || valor <= 0) {
+                alert('Digite um valor positivo.');
+                return;
+            }
+            data.caixa += valor;
+            data.transacoes.push({
+                tipo: 'injetar',
+                valor: valor,
+                data: new Date().toISOString(),
+                descricao: 'Injeção de capital'
+            });
+            await salvarDadosLocaisESincronizar();
+            renderizarTudo();
+        });
+
+        document.getElementById('btnRetirar').addEventListener('click', async function() {
+            const valor = parseFloat(document.getElementById('caixaValor').value);
+            if (isNaN(valor) || valor <= 0) {
+                alert('Digite um valor positivo.');
+                return;
+            }
+            if (valor > data.caixa) {
+                alert('Saldo insuficiente.');
+                return;
+            }
+            data.caixa -= valor;
+            data.transacoes.push({
+                tipo: 'retirar',
+                valor: -valor,
+                data: new Date().toISOString(),
+                descricao: 'Retirada de capital'
+            });
+            await salvarDadosLocaisESincronizar();
+            renderizarTudo();
+        });
+
+        // ================================================================
+        //  BUSCA / FILTRO
+        // ================================================================
+        document.getElementById('buscaCliente').addEventListener('input', renderizarListaClientes);
+        document.getElementById('filtroStatus').addEventListener('change', renderizarListaClientes);
+
+        // ================================================================
+        //  EXPORTAR / IMPORTAR
+        // ================================================================
+        document.getElementById('btnExportar').addEventListener('click', function() {
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `romao_backup_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('btnImportar').addEventListener('click', function() {
+            document.getElementById('fileImport').click();
+        });
+
+        document.getElementById('fileImport').addEventListener('change', async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(ev) {
+                try {
+                    const imported = JSON.parse(ev.target.result);
+                    if (imported.caixa !== undefined && imported.clientes) {
+                        if (confirm('Isso substituirá todos os dados atuais. Continuar?')) {
+                            data = imported;
+                            await salvarDadosLocaisESincronizar();
+                            renderizarTudo();
+                            alert('Dados importados com sucesso!');
+                        }
+                    } else {
+                        alert('Arquivo inválido.');
+                    }
+                } catch (err) {
+                    alert('Erro ao ler arquivo.');
+                }
+            };
+            reader.readAsText(file);
+            this.value = '';
+        });
+
+        // ================================================================
+        //  TABS
+        // ================================================================
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById(this.dataset.tab).classList.add('active');
+            });
+        });
+
+        // ================================================================
+        //  FUNÇÃO AUXILIAR PARA SALVAR E SINCRONIZAR
+        // ================================================================
+        async function salvarDadosLocaisESincronizar() {
+            salvarDadosLocais();
+            // Sincroniza em segundo plano (não bloqueia)
+            try {
+                await salvarNaNuvem();
+                console.log('✅ Dados sincronizados com GitHub.');
+            } catch (e) {
+                console.warn('⚠️ Falha na sincronização:', e.message);
+            }
+        }
+
+        // ================================================================
+        //  EXPOR FUNÇÕES GLOBAIS
+        // ================================================================
+        window.toggleCliente = toggleCliente;
+        window.excluirEmprestimo = excluirEmprestimo;
+        window.toggleStatus = toggleStatus;
+        window.aplicarJurosParcela = aplicarJurosParcela;
+        window.abrirAbatimento = abrirAbatimento;
+        window.abrirModalJuros = abrirModalJuros;
+
+        // ================================================================
+        //  INICIALIZAÇÃO
+        // ================================================================
+        async function inicializarSistema() {
+            carregarDadosLocais();
+            renderizarTudo();
+
+            // Carregamento automático da nuvem
+            try {
+                await carregarDaNuvem();
+                console.log('✅ Dados carregados da nuvem automaticamente.');
+                renderizarTudo();
+            } catch (e) {
+                console.warn('⚠️ Falha no carregamento automático:', e.message);
+            }
+
+            document.getElementById('syncBtn').addEventListener('click', sincronizarCompleto);
+
+            console.log('🚀 Sistema ROMÃO carregado. Sincronização com GitHub configurada.');
+        }
+    </script>
+</body>
+</html>
